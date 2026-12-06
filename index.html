@@ -1,6 +1,219 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prabu Bimasena - Android &amp; Linux tinkerer</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --green: #00ff88;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+  header.hero { padding: 72px 0 48px; border-bottom: 1px solid var(--border); }
+  .prompt { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--green); font-size: 14px; }
+  .hero h1 {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 44px;
+    line-height: 1.15;
+    margin: 12px 0 4px;
+  }
+  .hero h1 .accent { color: var(--green); }
+  .tagline {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--green);
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+  .hero p.intro { color: var(--muted); max-width: 640px; font-size: 17px; }
+  .buttons { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    border: 1px solid var(--green);
+  }
+  .btn.primary { background: var(--green); color: #0d1117; font-weight: 700; }
+  .btn.primary:hover { text-decoration: none; opacity: 0.9; }
+  .btn.ghost { color: var(--green); background: transparent; }
+  .btn.ghost:hover { text-decoration: none; background: #00ff8814; }
+
+  main section { padding: 48px 0 8px; }
+  h2 {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  h2::before { content: "$ "; color: var(--green); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .card h3 { font-size: 18px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 15px; flex-grow: 1; }
+  .tags { margin: 14px 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--green);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2px 10px;
+  }
+  .card .links { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+  .card .links a + a { margin-left: 16px; }
+
+  .video-list { list-style: none; }
+  .video-list li {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+  .video-list .v-title { font-weight: 700; }
+  .video-list .v-desc { color: var(--muted); font-size: 15px; }
+
+  .about p { color: var(--muted); max-width: 680px; font-size: 17px; }
+
+  footer {
+    margin-top: 56px;
+    padding: 24px 0 40px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  footer p + p { margin-top: 6px; }
+
+  @media (max-width: 560px) {
+    .hero h1 { font-size: 32px; }
+    header.hero { padding: 48px 0 32px; }
+  }
+</style>
+</head>
 <body>
-<h1>GITHUB PAGES LIVE</h1>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="prompt">&gt;_ whoami</div>
+    <h1>Prabu <span class="accent">Bimasena</span></h1>
+    <div class="tagline">Android &amp; Linux tinkerer</div>
+    <p class="intro">I build custom Android kernels, run full Linux containers on phones, write security tools for authorized bug bounty recon, and make stickman explainer animations.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/bizera12">GitHub profile</a>
+      <a class="btn ghost" href="https://github.com/bizera12/stealthscan">StealthScan</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="cards">
+
+        <article class="card">
+          <h3>StealthScan</h3>
+          <p>Stealth web recon scanner for authorized bug bounty. WAF-aware, subdomain enumeration, Cloudflare origin discovery, WordPress checks, and HTML reports.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">stdlib only</span>
+            <span class="tag">v4.0.0</span>
+          </div>
+          <div class="links"><a href="https://github.com/bizera12/stealthscan">github.com/bizera12/stealthscan</a></div>
+        </article>
+
+        <article class="card">
+          <h3>Santoni Droidspaces Kernel</h3>
+          <p>Custom 4.9.227 kernel for Redmi 4X (santoni) that makes Droidspaces run on it. Ubuntu container tested on the phone.</p>
+          <div class="tags">
+            <span class="tag">Kernel</span>
+            <span class="tag">Android</span>
+            <span class="tag">4.9.227</span>
+          </div>
+          <div class="links">
+            <a href="https://github.com/bizera12/santoni-droidspaces-kernel">Repo</a>
+            <a href="https://github.com/bizera12/santoni-droidspaces-kernel/releases/tag/v6-minimal">Download v6-minimal</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Droidspaces-OSS contribution</h3>
+          <p>Added Redmi 4X (santoni) to the supported devices list. Merged.</p>
+          <div class="tags">
+            <span class="tag">Open source</span>
+            <span class="tag">Docs</span>
+          </div>
+          <div class="links"><a href="https://github.com/ravindu644/Droidspaces-OSS/pull/417">PR #417</a></div>
+        </article>
+
+        <article class="card">
+          <h3>Monggo Order</h3>
+          <p>Local delivery app for UMKM in Kecamatan Sarang, Rembang (Flutter). Warung keeps 100% of menu price.</p>
+          <div class="tags">
+            <span class="tag">Flutter</span>
+            <span class="tag">Android</span>
+            <span class="tag">Private repo</span>
+          </div>
+          <div class="links"></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="videos">
+      <h2>Videos</h2>
+      <ul class="video-list">
+        <li>
+          <div class="v-title">The Roman Empire: Rise and Fall</div>
+          <div class="v-desc">11-minute English history animation, stickman explainer.</div>
+        </li>
+        <li>
+          <div class="v-title">Kenapa Hujan Terjadi</div>
+          <div class="v-desc">Indonesian stickman explainer about the water cycle.</div>
+        </li>
+        <li>
+          <div class="v-title">Tips Hemat BBM</div>
+          <div class="v-desc">Indonesian stickman explainer about fuel-saving tips.</div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="about">
+        <p>Indonesian tinkerer. I root phones, build custom kernels, and run Linux containers on a Redmi 4X. I am learning bug bounty with authorized targets only, and I make animated explainer videos.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with plain HTML/CSS on GitHub Pages.</p>
+    <p><a href="https://github.com/bizera12">github.com/bizera12</a></p>
+    <p>&copy; 2026 Prabu Bimasena</p>
+  </footer>
+
+</div>
 </body>
 </html>
